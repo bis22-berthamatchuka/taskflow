@@ -1,6 +1,14 @@
 # TaskFlow
 
 A task management system that shows managers which department is falling behind.
+## Screenshots
+
+![Dashboard](dashboard.png)
+![Manager login](login.png)
+![All tasks](task3.png)
+![Overdue tasks](task2.png)
+![Tasks finished on time](task1.png)
+![Departments](departments.png)
 
 ## Features
 - Create, view, edit and delete tasks and departments

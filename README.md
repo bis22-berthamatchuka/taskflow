@@ -21,8 +21,7 @@ Limitation: this treats every task as equal in size and difficulty.
     echo choose-a-password> password.txt
     flask --app app seed
     flask --app app run
-Open http://127.0.0.1:5000 and log in with the password you put in `password.txt`.
-Use Command Prompt, not PowerShell. Demo data is made up.
+After starting the app, open `http://127.0.0.1:5000` in your browser (this address only works on your own computer while the app is running) and log in with the password you put in `password.txt`.
 
 ## Built with
 Python, Flask, SQLite, HTML, CSS

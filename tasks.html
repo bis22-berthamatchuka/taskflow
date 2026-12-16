@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block body %}
+<h1>Tasks</h1>
+{% set pending = tasks|rejectattr('status', 'equalto', 'Done')|list %}
+<p><strong>Not done: {{ pending|length }}</strong> (overdue: {{ pending|selectattr('due_date', 'lt', today)|list|length }})</p>
+<form method="get">
+  <select name="department"><option value="">All departments</option>
+  {% for d in departments %}<option value="{{ d.id }}" {{ 'selected' if d.id == selected }}>{{ d.name }}</option>{% endfor %}
+  </select><button>Filter</button>
+</form>
+{% if is_admin %}<p><a href="{{ url_for('task_form') }}">+ New task</a></p>{% endif %}
+{% for t in tasks %}
+<section class="card {{ 'bad' if t.status != 'Done' and t.due_date < today }} {{ 'good' if t.status == 'Done' and t.completed_date <= t.due_date }}"></section>
+  <h2>{{ t.title }}</h2>
+  <p>{{ t.department }} · {{ t.assignee }} · {{ t.status }}<br>
+  Due {{ t.due_date }}{% if t.completed_date %} · Completed {{ t.completed_date }}{% if t.completed_date <= t.due_date %} <span class="badge done">ON TIME</span>{% endif %} {% elif t.due_date < today %} · <span class="badge">Overdue</span>{% endif %}</p>
+  {% if is_admin %}
+  <a href="{{ url_for('task_form', task_id=t.id) }}">Edit</a>
+  <form method="post" action="{{ url_for('delete_task', task_id=t.id) }}" onsubmit="return confirm('Delete this task?')">
+    <input type="hidden" name="csrf" value="{{ csrf }}"><button>Delete</button></form>
+  {% endif %}
+</section>
+{% else %}<p>No tasks yet.</p>{% endfor %}
+{% endblock %}

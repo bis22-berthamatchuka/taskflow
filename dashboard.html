@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<h1>Department performance</h1>
+<p>Target: {{ target }}% of due tasks finished on time.</p>
+{% for r in report %}
+<section class="card {{ 'bad' if r.verdict == 'Underperforming' else 'good' if r.verdict == 'On track' else '' }}">
+  <h2><a href="{{ url_for('task_list', department=r.id) }}">{{ r.name }}</a></h2>
+  <p><strong>{{ r.verdict }}</strong>{% if r.rate is not none %} · {{ r.rate }}% on time{% endif %}</p>
+  <progress max="100" value="{{ r.rate or 0 }}"></progress>
+ 
+</section>
+{% else %}<p>No departments yet.</p>{% endfor %}
+{% endblock %}

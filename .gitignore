@@ -1,0 +1,5 @@
+taskflow.db
+__pycache__/
+.env
+venv/
+password.txt
